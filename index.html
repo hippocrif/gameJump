@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sky Jump">
+    <title>Sky Jump - Mini Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen">
+            <h1 class="game-title">🌱 Sky Jump 🌱</h1>
+            <div class="character-preview">
+                <img src="assets/character.png" alt="Character">
+            </div>
+            <p class="instructions">
+                Gunakan tombol <strong>← →</strong> atau <strong>A D</strong><br>
+                untuk menggerakkan karakter
+            </p>
+            <button id="startBtn" class="btn-start">MULAI MAIN</button>
+            <div class="high-score-display">
+                🏆 High Score: <span id="highScoreDisplay">0</span>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen hidden">
+            <div class="game-header">
+                <div class="score-container">
+                    <span class="label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="coin-container">
+                    <span class="coin-icon">🪙</span>
+                    <span id="coins">0</span>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen hidden">
+            <h2 class="game-over-title">Game Over!</h2>
+            <div class="final-stats">
+                <p>Score: <span id="finalScore">0</span></p>
+                <p>Coins: <span id="finalCoins">0</span> 🪙</p>
+                <p>High Score: <span id="finalHighScore">0</span> 🏆</p>
+            </div>
+            <div class="game-over-buttons">
+                <button id="restartBtn" class="btn-restart">MAIN LAGI</button>
+                <button id="menuBtn" class="btn-menu">MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registered:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
